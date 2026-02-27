@@ -1,0 +1,19 @@
+<html>
+    <head>
+        <title>Task 1</title>
+        <body>
+            <h1>Task 1</h1>
+            <script>
+                function sayHello(name, callback) {
+  setTimeout(function () {
+    const message = `Hello, ${name}!`;
+    callback(message);
+  }, 3000);
+}
+sayHello("Ayesha", function (greeting) {
+  console.log(greeting);
+});
+</script>
+        </body>
+    </head>
+</html>

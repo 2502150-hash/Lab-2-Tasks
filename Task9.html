@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Task 9</title>
+</head>
+<body>
+    <h1>Task 9</h1>
+  <h1>Page Reload Counter</h1>
+  <p id="counterDisplay">Loading...</p>
+  <script>
+    let counter = sessionStorage.getItem("reloadCounter");
+    if (!counter) {
+      counter = 0;
+    } else {
+      counter = parseInt(counter, 10); 
+    }
+    counter++;
+    sessionStorage.setItem("reloadCounter", counter);
+    document.getElementById("counterDisplay").textContent = `You have reloaded this page ${counter} times this session.`;
+  </script>
+</body>
+</html>

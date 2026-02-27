@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Task 8</title>
+</head>
+<body>
+    <h1>Task 8</h1>
+  <input type="file" id="fileInput" accept=".txt" />
+
+  <script>
+    const fileInput = document.getElementById("fileInput");
+
+    fileInput.addEventListener("change", function (event) {
+      const file = event.target.files[0];
+      if (!file) {
+        console.log("No file selected");
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        console.log("File content:");
+        console.log(e.target.result);
+      };
+      reader.onerror = function () {
+        console.error("Error reading file");
+      };
+      reader.readAsText(file);
+    });
+  </script>
+</body>
+</html>

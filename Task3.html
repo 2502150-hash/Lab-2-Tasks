@@ -1,0 +1,40 @@
+<html>
+    <head>
+        <title>Task 3</title>
+        <body>
+            <h1>Task 3</h1>
+            <script>
+               function fetchProductIDs() {
+  return new Promise(function (resolve) {
+    setTimeout(function () {
+      console.log("Fetched product IDs");
+      resolve([101, 102, 103]);
+    }, 2000);
+  });
+}
+function fetchProductDetails(productId) {
+  return new Promise(function (resolve) {
+    setTimeout(function () {
+      console.log("Fetched details for product:", productId);
+      resolve({
+        id: productId,
+        name: "Football",
+        price: 99.99
+      });
+    }, 2000);
+  });
+}
+fetchProductIDs()
+  .then(function (ids) {
+    return fetchProductDetails(ids[0]); 
+  })
+  .then(function (productDetails) {
+    console.log("Final Product Details:", productDetails);
+  })
+  .catch(function (error) {
+    console.error("Something went wrong:", error);
+  });
+</script>
+        </body>
+    </head>
+</html>

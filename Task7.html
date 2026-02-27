@@ -1,0 +1,45 @@
+<html>
+    <head>
+        <title>Task 7</title>
+        <body>
+            <h1>Task 7</h1>
+            <script>
+              function loginUser() {
+  return new Promise(function (resolve) {
+    setTimeout(function () {
+      console.log("User logged in");
+      resolve({ userId: 1, username: "Ahmad" });
+    }, 2000);
+  });
+}
+function getProfile(userId) {
+  return new Promise(function (resolve, reject) {
+    setTimeout(function () {
+      const simulateFailure = false; 
+      if (simulateFailure) {
+        reject("Network error: Unable to fetch profile.");
+      } else {
+        resolve({
+          userId: userId,
+          name: "Ahmad",
+          age: 28
+        });
+      }
+    }, 2000);
+  });
+}
+async function displayUserProfile() {
+  try {
+    const user = await loginUser();
+    const profile = await getProfile(user.userId);
+
+    console.log("Profile fetched:", profile);
+  } catch (error) {
+    console.error("Error occurred:", error);
+  }
+}
+displayUserProfile();
+</script>
+        </body>
+    </head>
+</html>

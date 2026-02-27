@@ -1,0 +1,29 @@
+<html>
+    <head>
+        <title>Task 6</title>
+        <body>
+            <h1>Task 6</h1>
+            <script>
+               function checkStatus(callback) {
+  setTimeout(function () {
+    callback("Status OK");
+  }, 2000);
+}
+function checkStatusPromise() {
+  return new Promise(function (resolve, reject) {
+    checkStatus(function (result) {
+      resolve(result);
+    });
+  });
+}
+checkStatusPromise()
+  .then(function (message) {
+    console.log(message);
+  })
+  .catch(function (error) {
+    console.error(error);
+  });
+</script>
+        </body>
+    </head>
+</html>

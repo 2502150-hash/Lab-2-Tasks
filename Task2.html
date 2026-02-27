@@ -1,0 +1,35 @@
+<html>
+    <head>
+        <title>Task 2</title>
+        <body>
+            <h1>Task 2</h1>
+            <script>
+              function downloadImage(shouldSucceed) {
+  return new Promise(function (resolve, reject) {
+    setTimeout(function () {
+      if (shouldSucceed) {
+        resolve("https://example.com/image.jpg");
+      } else {
+        reject("Download failed. Please try again.");
+      }
+    }, 2000);
+  });
+}
+downloadImage(true)
+  .then(function (url) {
+    console.log("Image downloaded from:", url);
+  })
+  .catch(function (error) {
+    console.error(error);
+  });
+downloadImage(false)
+  .then(function (url) {
+    console.log("Image downloaded from:", url);
+  })
+  .catch(function (error) {
+    console.error(error);
+  });
+</script>
+        </body>
+    </head>
+</html>
